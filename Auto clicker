@@ -1,0 +1,298 @@
+local _0x = {
+    [1] = game,
+    [2] = "GetService",
+    [3] = "Players",
+    [4] = "UserInputService",
+    [5] = "RunService",
+    [6] = "CreateVirtualInput",
+    [7] = "LocalPlayer",
+    [8] = "CurrentCamera",
+    [9] = "Character",
+    [10] = "CharacterAdded",
+    [11] = "Wait",
+    [12] = "WaitForChild",
+    [13] = "Humanoid",
+    [14] = "HumanoidRootPart",
+    [15] = "ScreenGui",
+    [16] = "CustomMobileControls",
+    [17] = "PlayerGui",
+    [18] = "TextButton",
+    [19] = "AutoClicker",
+    [20] = "JumpButton",
+    [21] = "Frame",
+    [22] = "JoystickBase",
+    [23] = "JoystickKnob",
+    [24] = "UICorner",
+    [25] = "PlayerScripts",
+    [26] = "PlayerModule",
+    [27] = "Touch",
+    [28] = "MouseButton1"
+}
+
+local a = _0x[1][_0x[2]](_0x[1], _0x[3])
+local b = _0x[1][_0x[2]](_0x[1], _0x[4])
+local c = _0x[1][_0x[2]](_0x[1], _0x[5])
+local d = b[_0x[6]](b)
+
+local e = a[_0x[7]]
+local f = workspace[_0x[8]]
+local g, h, i
+
+local function j(k)
+    g = k
+    h = k:WaitForChild(_0x[13])
+    i = k:WaitForChild(_0x[14])
+end
+
+j(e[_0x[9]] or e[_0x[10]][_0x[11]](e[_0x[10]]))
+e[_0x[10]]:Connect(j)
+
+local l = Instance.new(_0x[15])
+l.Name = _0x[16]
+l.ResetOnSpawn = false
+l.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+l.Parent = e:WaitForChild(_0x[17])
+
+local m = Instance.new(_0x[18])
+m.Name = _0x[19]
+m.Size = UDim2.new(0, 70, 0, 70)
+m.Position = UDim2.new(0.80, 0, 0.48, 0)
+m.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+m.BackgroundTransparency = 0.15
+m.Text = "🖱️"
+m.TextSize = 34
+m.Font = Enum.Font.GothamBold
+m.TextColor3 = Color3.new(1, 1, 1)
+m.AutoButtonColor = false
+m.Parent = l
+
+Instance.new(_0x[24], m).CornerRadius = UDim.new(1, 0)
+
+local n = Instance.new(_0x[18])
+n.Name = _0x[20]
+n.Size = UDim2.new(0, 75, 0, 75)
+n.Position = UDim2.new(0.80, 0, 0.68, 0)
+n.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+n.BackgroundTransparency = 0.15
+n.Text = "⬆️"
+n.TextSize = 34
+n.Font = Enum.Font.GothamBold
+n.TextColor3 = Color3.new(1, 1, 1)
+n.AutoButtonColor = false
+n.Parent = l
+
+Instance.new(_0x[24], n).CornerRadius = UDim.new(1, 0)
+
+local o = Instance.new(_0x[21])
+o.Name = _0x[22]
+o.Size = UDim2.new(0, 140, 0, 140)
+o.Position = UDim2.new(0.06, 0, 0.52, 0)
+o.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+o.BackgroundTransparency = 0.45
+o.Active = true
+o.Parent = l
+
+Instance.new(_0x[24], o).CornerRadius = UDim.new(1, 0)
+
+local p = Instance.new(_0x[21])
+p.Name = _0x[23]
+p.Size = UDim2.new(0, 58, 0, 58)
+p.Position = UDim2.new(0.5, -29, 0.5, -29)
+p.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+p.BackgroundTransparency = 0.05
+p.Active = false
+p.Parent = o
+
+Instance.new(_0x[24], p).CornerRadius = UDim.new(1, 0)
+
+local q = false
+local r, s, t, u = nil, nil, nil, false
+local v, w = nil, false
+local x = Vector2.zero
+local y = 41
+
+local function z()
+    pcall(function()
+        local A = require(
+            e:WaitForChild(_0x[25]):WaitForChild(_0x[26])
+        )
+        A:GetControls():Disable()
+    end)
+end
+
+z()
+
+e[_0x[10]]:Connect(function()
+    task.defer(z)
+end)
+
+task.spawn(function()
+    while true do
+        if q then
+            local A = f.ViewportSize
+            local B = Vector2.new(A.X / 2, A.Y / 2)
+
+            pcall(function()
+                for C = 1, 2 do
+                    d:SendMousePosition(B)
+                    d:SendMouseButton(B, Enum.UserInputType.MouseButton1, true, 0)
+                    d:SendMouseButton(B, Enum.UserInputType.MouseButton1, false, 0)
+                end
+            end)
+
+            task.wait(0.016)
+        else
+            task.wait(0.05)
+        end
+    end
+end)
+
+m.InputBegan:Connect(function(A)
+    if (
+        A.UserInputType == Enum.UserInputType[_0x[27]]
+        or A.UserInputType == Enum.UserInputType[_0x[28]]
+    ) and not r then
+        r = A
+        s = A.Position
+        t = m.Position
+        u = false
+    end
+end)
+
+b.InputChanged:Connect(function(A)
+    if A == r then
+        local B = A.Position - s
+
+        if B.Magnitude > 15 then
+            u = true
+        end
+
+        if u then
+            local C = A.Position.X - s.X
+            local D = A.Position.Y - s.Y
+
+            m.Position = UDim2.new(
+                t.X.Scale,
+                t.X.Offset + C,
+                t.Y.Scale,
+                t.Y.Offset + D
+            )
+        end
+    end
+end)
+
+b.InputEnded:Connect(function(A)
+    if A == r then
+        if not u then
+            q = not q
+
+            m.BackgroundColor3 = q
+                and Color3.fromRGB(0, 180, 0)
+                or Color3.fromRGB(180, 0, 0)
+        end
+
+        r = nil
+        s = nil
+        t = nil
+        u = false
+    end
+end)
+
+n.InputBegan:Connect(function(A)
+    if A.UserInputType == Enum.UserInputType[_0x[27]]
+    or A.UserInputType == Enum.UserInputType[_0x[28]] then
+        if h then
+            h.Jump = true
+        end
+    end
+end)
+
+o.InputBegan:Connect(function(A)
+    if (
+        A.UserInputType == Enum.UserInputType[_0x[27]]
+        or A.UserInputType == Enum.UserInputType[_0x[28]]
+    ) and not v then
+        v = A
+        w = true
+    end
+end)
+
+b.InputChanged:Connect(function(A)
+    if A == v and w then
+        local B = o.AbsolutePosition + o.AbsoluteSize / 2
+        local C = Vector2.new(A.Position.X, A.Position.Y)
+        local D = C - B
+
+        if D.Magnitude > y then
+            D = D.Unit * y
+        end
+
+        x = D
+
+        p.Position = UDim2.new(
+            0.5,
+            D.X - 29,
+            0.5,
+            D.Y - 29
+        )
+    end
+end)
+
+local function E()
+    v = nil
+    w = false
+    x = Vector2.zero
+
+    p.Position = UDim2.new(0.5, -29, 0.5, -29)
+
+    if h then
+        h:Move(Vector3.zero, false)
+    end
+
+    if i then
+        local F = i.AssemblyLinearVelocity
+        i.AssemblyLinearVelocity = Vector3.new(0, F.Y, 0)
+    end
+end
+
+b.InputEnded:Connect(function(A)
+    if A == v then
+        E()
+    end
+end)
+
+c.RenderStepped:Connect(function()
+    if not w or not h or not i then
+        return
+    end
+
+    if h.Health <= 0 then
+        E()
+        return
+    end
+
+    local A = x.X / y
+    local B = x.Y / y
+
+    local C = f.CFrame.LookVector
+    local D = f.CFrame.RightVector
+
+    local F = Vector3.new(C.X, 0, C.Z)
+    local G = Vector3.new(D.X, 0, D.Z)
+
+    if F.Magnitude > 0.01 then
+        F = F.Unit
+    end
+
+    if G.Magnitude > 0.01 then
+        G = G.Unit
+    end
+
+    local H = F * -B + G * A
+
+    if H.Magnitude > 0.01 then
+        h:Move(H.Unit, false)
+    else
+        h:Move(Vector3.zero, false)
+    end
+end)
